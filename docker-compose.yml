@@ -1,0 +1,46 @@
+name: jfport-pilot
+services:
+  jfport-pilot:
+    image: ghcr.io/farmergamer34yt/jfport-pilot:latest
+    container_name: jfport-pilot
+    restart: unless-stopped
+    ports:
+      - "47292:47292"
+    environment:
+      - PORT=47292
+    volumes:
+      - type: bind
+        source: /var/run/docker.sock
+        target: /var/run/docker.sock
+      - type: bind
+        source: /DATA/AppData/jfport-pilot/data
+        target: /data
+    x-casaos:
+      envs:
+        - container: PORT
+          description:
+            en_us: Web UI Port
+      volumes:
+        - container: /var/run/docker.sock
+          description:
+            en_us: Docker Socket (Auto-Discovery)
+        - container: /data
+          description:
+            en_us: Pinned LAN Bookmarks Storage
+
+x-casaos:
+  architectures:
+    - amd64
+  main: jfport-pilot
+  title:
+    en_us: JFPort-Pilot
+  tagline:
+    en_us: Auto-discovering app launcher, Ctrl+K palette, and port map
+  description:
+    en_us: Automatically discovers running Docker containers and ports on your server with instant Ctrl+K launch, logs, and LAN bookmarks.
+  category: Utilities
+  author: Farmergamer34yt
+  icon: https://raw.githubusercontent.com/Farmergamer34yt/JFPort-Pilot/main/icon.png
+  port_map: "47292"
+  scheme: http
+  index: /
