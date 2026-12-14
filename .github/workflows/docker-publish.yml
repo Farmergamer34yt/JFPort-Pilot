@@ -15,18 +15,6 @@ services:
       - type: bind
         source: /DATA/AppData/jfport-pilot/data
         target: /data
-    x-casaos:
-      envs:
-        - container: PORT
-          description:
-            en_us: Web UI Port
-      volumes:
-        - container: /var/run/docker.sock
-          description:
-            en_us: Docker Socket (Auto-Discovery)
-        - container: /data
-          description:
-            en_us: Pinned LAN Bookmarks Storage
 
 x-casaos:
   architectures:
